@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Georgia", "Times New Roman", ui-serif, serif;
+  --color-brand-start: #CFDCEE;
+  --color-brand-end: #A1B9D8;
+  --color-dark: #202020;
+  --color-gold: #C9A24B;
+  --color-navy-900: #0B1220;
+  --color-navy-800: #0F172A;
+  --color-slate-muted: #94A3B8;
+  --color-white: #FFFFFF;
+  --color-accent-start: #CFDCEE;
+  --color-accent-end: #A1B9D8;
+  --color-border-subtle: rgba(255,255,255,0.06);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: #CFDCEE;
+	color: var(--color-dark);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 35s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
