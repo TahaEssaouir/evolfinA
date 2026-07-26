@@ -146,7 +146,7 @@ function ModuleCard({ title, bullets }: { title: string; bullets: string[] }) {
 
 export default function Missions() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   useGSAP(
     () => {

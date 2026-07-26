@@ -105,7 +105,7 @@ export default function ProblemStats() {
             ref={titleRef}
             className="text-3xl font-semibold leading-tight text-slate-900 sm:text-4xl lg:text-[2.6rem]"
           >
-            Sans couverture, chaque variation du marché coûte cher.
+           Probleme : Sans couverture, chaque variation du marché coûte cher.
           </h2>
 
           <p
