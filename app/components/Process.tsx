@@ -96,9 +96,9 @@ export default function Process() {
 
     const ctx = gsap.context(() => {
       // Header animation
-      gsap.from(
-        sectionRef.current?.querySelectorAll(".process-head > *"),
-        {
+      const headerTargets = sectionRef.current?.querySelectorAll(".process-head > *");
+      if (headerTargets) {
+        gsap.from(headerTargets, {
           y: 18,
           opacity: 0,
           stagger: 0.08,
@@ -108,8 +108,8 @@ export default function Process() {
             trigger: sectionRef.current,
             start: "top 80%",
           },
-        }
-      );
+        });
+      }
 
       // Draw horizontal line on desktop (scaleX)
       if (lineRef.current) {
@@ -218,7 +218,9 @@ export default function Process() {
               return (
                 <div
                   key={step.id}
-                  ref={(el) => (cardsRef.current[i] = el)}
+                  ref={(el) => {
+                    cardsRef.current[i] = el;
+                  }}
                   className="relative bg-transparent border border-[rgba(255,255,255,0.06)] rounded-xl p-6 text-left"
                 >
                   {/* giant number background */}
@@ -237,7 +239,9 @@ export default function Process() {
                     <h3 className="text-white font-semibold text-lg">{step.title}</h3>
                     <p className="text-slate-300 text-sm mt-3 leading-6">{step.description}</p>
                     <div
-                      ref={(el) => (tagsRef.current[i] = el)}
+                      ref={(el) => {
+                        tagsRef.current[i] = el;
+                      }}
                       className="mt-4 inline-block px-3 py-1 rounded-full text-xs bg-[rgba(201,162,75,0.12)] text-[rgba(201,162,75,0.95)]"
                     >
                       {step.duration}
