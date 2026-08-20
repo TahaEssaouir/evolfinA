@@ -210,17 +210,17 @@ export default function Footer() {
           
           {/* Bloc 1 : Logo & Copyright */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-            <Link href="#top" className="flex items-center">
-              <Image
-                src="/evolfin.png"
-                alt="evolfin"
-                width={110}
-                height={24}
-                className="h-6 w-auto object-contain"
-                style={{ width: "auto" }}
-                priority
-              />
-            </Link>
+         <Link href="#top" className="logo-anim flex items-center gap-3 text-dark font-medium">
+          <Image
+            src="/evolfin.png"
+            alt="evolfin"
+            width={147}
+            height={32}
+            className="h-8 w-auto object-contain"
+            style={{ width: "auto", filter: "invert(1) hue-rotate(180deg)" }}
+            priority
+          />
+        </Link>
             <div className="hidden sm:block h-4 w-[1px] bg-black/20" />
             <span className="text-[12px] tracking-wider uppercase font-medium text-black/60">
               © 2026 Tous droits réservés
