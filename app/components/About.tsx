@@ -32,7 +32,7 @@ export default function About() {
       className="py-24 px-6 bg-white border-t border-dark/[0.06]"
       id="about"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
 
       </div>
     </section>

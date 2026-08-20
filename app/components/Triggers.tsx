@@ -209,7 +209,7 @@ export default function Triggers() {
       ref={sectionRef}
       className="w-full bg-[#FAFAF8] px-6 py-20 text-[#0B1220] sm:px-8 md:px-12 lg:px-20 lg:py-24"
     >
-      <div className="mx-auto flex max-w-7xl flex-col">
+      <div className="mx-auto flex max-w-6xl flex-col">
         <div className="relative mb-10 flex items-center justify-center">
           <div ref={separatorRef} className="w-full max-w-2xl">
             <div className="separator-line h-px w-full bg-gradient-to-r from-transparent via-slate-300 to-transparent" />

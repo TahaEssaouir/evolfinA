@@ -1,12 +1,98 @@
 "use client";
 
-import { useRef, useState, FormEvent } from "react";
+import { useRef, useState, useEffect, FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Globe, Mail, ArrowRight, ArrowUp, Check } from "lucide-react";
+import { Globe, Mail, ArrowUp, Check } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Composant Magnet intégré pour le bouton
+interface MagnetProps {
+  children: React.ReactNode;
+  padding?: number;
+  disabled?: boolean;
+  magnetStrength?: number;
+  activeTransition?: string;
+  inactiveTransition?: string;
+  wrapperClassName?: string;
+  innerClassName?: string;
+}
+
+function Magnet({
+  children,
+  padding = 100,
+  disabled = false,
+  magnetStrength = 2,
+  activeTransition = "transform 0.3s ease-out",
+  inactiveTransition = "transform 0.5s ease-in-out",
+  wrapperClassName = "",
+  innerClassName = "",
+  ...props
+}: MagnetProps) {
+  const [isActive, setIsActive] = useState(false);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const magnetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (disabled) {
+      setPosition({ x: 0, y: 0 });
+      return;
+    }
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!magnetRef.current) return;
+
+      const { left, top, width, height } = magnetRef.current.getBoundingClientRect();
+      const centerX = left + width / 2;
+      const centerY = top + height / 2;
+
+      const distX = Math.abs(centerX - e.clientX);
+      const distY = Math.abs(centerY - e.clientY);
+
+      if (distX < width / 2 + padding && distY < height / 2 + padding) {
+        setIsActive(true);
+
+        const offsetX = (e.clientX - centerX) / magnetStrength;
+        const offsetY = (e.clientY - centerY) / magnetStrength;
+        setPosition({ x: offsetX, y: offsetY });
+      } else {
+        setIsActive(false);
+        setPosition({ x: 0, y: 0 });
+      }
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, [padding, disabled, magnetStrength]);
+
+  const transitionStyle = isActive ? activeTransition : inactiveTransition;
+
+  return (
+    <div
+      ref={magnetRef}
+      className={wrapperClassName}
+      style={{ position: "relative", display: "inline-block" }}
+      {...props}
+    >
+      <div
+        className={innerClassName}
+        style={{
+          transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
+          transition: transitionStyle,
+          willChange: "transform",
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
 
 function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -37,14 +123,11 @@ function TwitterIcon(props: React.SVGProps<SVGSVGElement>) {
       strokeLinejoin="round"
       {...props}
     >
-      {/* Modern X logo layout */}
       <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
       <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
     </svg>
   );
 }
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -54,7 +137,6 @@ export default function Footer() {
 
   useGSAP(
     () => {
-      // Soft fade-in animation for footer elements
       gsap.fromTo(
         ".footer-fade",
         {
@@ -78,21 +160,40 @@ export default function Footer() {
     { scope: footerRef }
   );
 
-  const handleSubscribe = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubscribed(true);
-      setEmail("");
-    }, 1000);
-  };
-
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
       behavior: "smooth",
+    });
+  };
+
+  // Effet de survol GSAP pour le bouton de retour en haut (harmonie sky)
+  const handleScrollTopMouseEnter = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const btn = e.currentTarget;
+    const icon = btn.querySelector(".arrow-icon");
+
+    gsap.to(btn, {
+      scale: 1.05,
+      backgroundColor: "#38bdf8", // sky-400
+      boxShadow: "0 10px 25px rgba(56,189,248,0.3)",
+      duration: 0.3,
+      ease: "power2.out",
+    });
+
+    if (icon) {
+      gsap.to(icon, { y: -3, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.inOut" });
+    }
+  };
+
+  const handleScrollTopMouseLeave = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const btn = e.currentTarget;
+
+    gsap.to(btn, {
+      scale: 1,
+      backgroundColor: "#000000",
+      boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+      duration: 0.3,
+      ease: "power2.out",
     });
   };
 
@@ -102,238 +203,13 @@ export default function Footer() {
       id="footer"
       className="relative bg-[#EAECEF] text-black font-sans border-t border-black/5 overflow-hidden"
     >
-      {/* Light subtle glows for premium depth */}
-      <div className="pointer-events-none absolute bottom-0 left-1/4 h-[300px] w-[300px] rounded-full bg-blue-500/5 blur-[80px]" />
-      <div className="pointer-events-none absolute top-0 right-1/4 h-[300px] w-[300px] rounded-full bg-[#C5A880]/5 blur-[80px]" />
-
-      <div className="max-w-7xl mx-auto px-6 pt-20 pb-12 relative z-10">
+      <div className="max-w-6xl mx-auto px-6 pt-16 pb-12 relative z-10">
         
-        {/* ── GRILLE PRINCIPALE ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-16">
+        {/* ── LIGNE SUPÉRIEURE : Logo/Copyright + Menu + Réseaux Sociaux ── */}
+        <div className="footer-fade flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 pb-12 border-b border-black/10">
           
-          {/* Colonne 1 : Cabinet */}
-          <div className="lg:col-span-2 space-y-4 footer-fade">
-            <span className="block font-bold text-sm text-black">
-              Cabinet :
-            </span>
-            <ul className="space-y-2.5 text-[13px] text-black/75">
-              <li>
-                <a href="#about" className="hover:text-black transition-colors duration-200">
-                  À propos
-                </a>
-              </li>
-              <li>
-                <a href="#pourquoi-nous" className="hover:text-black transition-colors duration-200">
-                  Pourquoi Evolfin
-                </a>
-              </li>
-              <li>
-                <a href="#lead-magnet" className="hover:text-black transition-colors duration-200">
-                  Salle des Marchés
-                </a>
-              </li>
-              <li>
-                <a href="#pricing" className="hover:text-black transition-colors duration-200">
-                  Grille Tarifaire
-                </a>
-              </li>
-              <li>
-                <a href="#methode" className="hover:text-black transition-colors duration-200">
-                  Méthodologie
-                </a>
-              </li>
-              <li>
-                <a href="#about" className="hover:text-black transition-colors duration-200">
-                  Notre Engagement
-                </a>
-              </li>
-              <li>
-                <a href="#lead-magnet" className="hover:text-black transition-colors duration-200">
-                  Confidentialité & Sécurité
-                </a>
-              </li>
-              <li>
-                <a href="#lead-magnet" className="hover:text-black transition-colors duration-200">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Colonne 2 : Services */}
-          <div className="lg:col-span-3 space-y-4 footer-fade">
-            <span className="block font-bold text-sm text-black">
-              Services :
-            </span>
-            <ul className="space-y-2.5 text-[13px] text-black/75">
-              <li>
-                <a href="#mission" className="hover:text-black transition-colors duration-200">
-                  Diagnostic Risque de Change
-                </a>
-              </li>
-              <li>
-                <a href="#mission" className="hover:text-black transition-colors duration-200">
-                  Stratégie de Couverture
-                </a>
-              </li>
-              <li>
-                <a href="#mission" className="hover:text-black transition-colors duration-200">
-                  Optimisation des Cours
-                </a>
-              </li>
-              <li>
-                <a href="#mission" className="hover:text-black transition-colors duration-200">
-                  Trade Finance & L/C
-                </a>
-              </li>
-              <li>
-                <a href="#mission" className="hover:text-black transition-colors duration-200">
-                  Cautions & Garanties
-                </a>
-              </li>
-              <li>
-                <a href="#mission" className="hover:text-black transition-colors duration-200">
-                  Conformité Office des Changes
-                </a>
-              </li>
-              <li>
-                <a href="#mission" className="hover:text-black transition-colors duration-200">
-                  Formations Trésorerie
-                </a>
-              </li>
-              <li>
-                <a href="#mission" className="hover:text-black transition-colors duration-200">
-                  Retainer Continu
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Colonne 3 : Secteurs */}
-          <div className="lg:col-span-3 space-y-4 footer-fade">
-            <span className="block font-bold text-sm text-black">
-              Secteurs :
-            </span>
-            <ul className="space-y-2.5 text-[13px] text-black/75 select-none">
-              <li className="hover:text-black transition-colors duration-200 cursor-default">
-                Hôtellerie & Tourisme
-              </li>
-              <li className="hover:text-black transition-colors duration-200 cursor-default">
-                Industrie & Importateurs
-              </li>
-              <li className="hover:text-black transition-colors duration-200 cursor-default">
-                Tech & Éditeurs de logiciels
-              </li>
-              <li className="hover:text-black transition-colors duration-200 cursor-default">
-                Santé & Dispositifs Médicaux
-              </li>
-              <li className="hover:text-black transition-colors duration-200 cursor-default">
-                Transitaires & Logistique
-              </li>
-              <li className="hover:text-black transition-colors duration-200 cursor-default">
-                BTP & Infrastructures
-              </li>
-              <li className="hover:text-black transition-colors duration-200 cursor-default">
-                Agroalimentaire & Export
-              </li>
-              <li className="hover:text-black transition-colors duration-200 cursor-default">
-                Retail & E-commerce
-              </li>
-              <li className="hover:text-black transition-colors duration-200 cursor-default">
-                Énergies & Ressources
-              </li>
-            </ul>
-          </div>
-
-          {/* Colonne 4 : Newsletter / Formulaire de contact */}
-          <div className="lg:col-span-4 space-y-6 footer-fade">
-            <div className="space-y-4">
-              <span className="block font-bold text-sm text-black leading-tight">
-                S'abonner à nos analyses & actualités
-              </span>
-              
-              {subscribed ? (
-                <div className="flex items-center gap-2 text-emerald-600 text-sm font-semibold py-2">
-                  <Check className="w-4 h-4" />
-                  <span>Merci pour votre inscription !</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="relative flex items-center border-b border-black/20 focus-within:border-black transition-colors duration-200 py-1">
-                  <input
-                    type="email"
-                    required
-                    disabled={loading}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Votre email professionnel"
-                    className="bg-transparent placeholder:text-black/40 pr-10 py-1.5 text-sm text-black w-full focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="absolute right-0 p-1.5 hover:translate-x-0.5 transition-transform duration-200 cursor-pointer text-black disabled:opacity-55"
-                    aria-label="S'inscrire"
-                  >
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </form>
-              )}
-              
-              <p className="text-[11px] text-black/50 leading-relaxed">
-                En vous inscrivant, vous acceptez notre Politique de Confidentialité. Nous respectons votre vie privée. Désabonnement en un clic.
-              </p>
-            </div>
-
-            {/* Réseaux Sociaux */}
-            <div className="space-y-3">
-              <span className="block font-bold text-xs uppercase text-black/40 tracking-wider">
-                Suivez-nous :
-              </span>
-              <div className="flex items-center gap-3">
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-10 h-10 rounded-full border border-black/10 bg-white/20 hover:bg-white hover:border-black/30 transition-all text-black"
-                  aria-label="LinkedIn"
-                >
-                  <LinkedinIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://twitter.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-10 h-10 rounded-full border border-black/10 bg-white/20 hover:bg-white hover:border-black/30 transition-all text-black"
-                  aria-label="X (Twitter)"
-                >
-                  <TwitterIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href="mailto:contact@evolfin.com"
-                  className="flex items-center justify-center w-10 h-10 rounded-full border border-black/10 bg-white/20 hover:bg-white hover:border-black/30 transition-all text-black"
-                  aria-label="Email"
-                >
-                  <Mail className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://evolfin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-10 h-10 rounded-full border border-black/10 bg-white/20 hover:bg-white hover:border-black/30 transition-all text-black"
-                  aria-label="Website"
-                >
-                  <Globe className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        {/* ── BARRE DE COPYRIGHT ET LOGO ── */}
-        <div className="footer-fade border-t border-black/10 mt-16 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Logo gauche */}
-          <div className="flex items-center gap-3">
+          {/* Bloc 1 : Logo & Copyright */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             <Link href="#top" className="flex items-center">
               <Image
                 src="/evolfin.png"
@@ -345,26 +221,96 @@ export default function Footer() {
                 priority
               />
             </Link>
+            <div className="hidden sm:block h-4 w-[1px] bg-black/20" />
+            <span className="text-[12px] tracking-wider uppercase font-medium text-black/60">
+              © 2026 Tous droits réservés
+            </span>
           </div>
 
-          {/* Copyright centre */}
-          <div className="text-[12px] text-black/55 font-medium text-center md:text-left">
-            <span>© 2026 EVOLFIN. Tous droits réservés.</span>
-            <span className="mx-2">•</span>
-            <a href="#privacy" className="hover:underline hover:text-black transition-colors duration-200">
-              Politique de Confidentialité
-            </a>
+          {/* Bloc 2 : Menu / Navigation horizontale */}
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-black/50">
+                Menu
+              </span>
+            </div>
+            <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-black/80">
+              <a href="#about" className="hover:text-sky-600 transition-colors">À propos</a>
+              <a href="#section-why-us" className="hover:text-sky-600 transition-colors">Pourquoi Evolfin</a>
+              <a href="#section-missions" className="hover:text-sky-600 transition-colors">Missions</a>
+              <a href="#section-secteurs" className="hover:text-sky-600 transition-colors">Secteurs</a>
+              <a href="#section-process" className="hover:text-sky-600 transition-colors">Méthode</a>
+            </nav>
           </div>
 
-          {/* Bouton retour en haut à droite */}
+          {/* Bloc 3 : Réseaux Sociaux */}
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-black/50">
+                Social Network
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 rounded-full border border-black/10 bg-white hover:border-sky-300 hover:text-sky-600 transition-all text-black shadow-sm"
+                aria-label="LinkedIn"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 rounded-full border border-black/10 bg-white hover:border-sky-300 hover:text-sky-600 transition-all text-black shadow-sm"
+                aria-label="X (Twitter)"
+              >
+                <TwitterIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="mailto:contact@evolfin.com"
+                className="flex items-center justify-center w-10 h-10 rounded-full border border-black/10 bg-white hover:border-sky-300 hover:text-sky-600 transition-all text-black shadow-sm"
+                aria-label="Email"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
+              <a
+                href="https://evolfin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 rounded-full border border-black/10 bg-white hover:border-sky-300 hover:text-sky-600 transition-all text-black shadow-sm"
+                aria-label="Website"
+              >
+                <Globe className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        {/* ── LIGNE INFÉRIEURE : Texte descriptif de la marque + Bouton Retour en haut ── */}
+        <div className="footer-fade pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="text-xs text-black/50 max-w-2xl leading-relaxed text-center md:text-left font-light">
+            Expertise de salle des marchés et indépendance : nous accompagnons les entreprises marocaines dans la sécurisation de leurs flux en devises et l'optimisation de leur résultat financier. Votre succès est notre priorité.
+          </p>
+
+          {/* Bouton retour en haut avec effet Magnet et GSAP */}
           <div>
-            <button
-              onClick={scrollToTop}
-              className="bg-black text-white hover:bg-gray-800 transition-all w-11 h-11 rounded-full flex items-center justify-center shadow-md hover:shadow-lg cursor-pointer"
-              aria-label="Retour en haut de page"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </button>
+            <Magnet padding={50} magnetStrength={3}>
+              <button
+                onClick={scrollToTop}
+                onMouseEnter={handleScrollTopMouseEnter}
+                onMouseLeave={handleScrollTopMouseLeave}
+                className="bg-black text-white w-11 h-11 rounded-full flex items-center justify-center shadow-md cursor-pointer"
+                aria-label="Retour en haut de page"
+              >
+                <ArrowUp className="arrow-icon w-4 h-4 inline-block" />
+              </button>
+            </Magnet>
           </div>
         </div>
 

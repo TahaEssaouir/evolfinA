@@ -3,99 +3,80 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BarChart3, Building2, Globe, Lock, Scale, Target } from "lucide-react";
+import { Check } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Pillar = {
-  icon: keyof typeof iconMap;
+type CardData = {
   title: string;
   text: string;
 };
 
-type Benefit = {
-  icon: keyof typeof iconMap;
-  title: string;
-  text: string;
-};
-
-const iconMap = {
-  Building2,
-  Scale,
-  Target,
-  BarChart3,
-  Lock,
-  Globe,
-};
-
-const pillarsData: Pillar[] = [
+// Fusion des piliers et des bénéfices pour créer une grille homogène de 6 cartes
+const cardsData: CardData[] = [
   {
-    icon: "Building2",
     title: "Expertise salle des marchés",
     text: "Nous parlons le langage des banques et connaissons leurs pratiques de l'intérieur — vous négociez mieux.",
   },
   {
-    icon: "Scale",
     title: "Neutralité & indépendance",
     text: "Aucun produit bancaire à vendre. Nos recommandations servent uniquement vos intérêts financiers.",
   },
   {
-    icon: "Target",
     title: "Sur-mesure & opérationnel",
     text: "Pas de conseil théorique. Chaque mission débouche sur des actions concrètes et mesurables.",
   },
-];
-
-const benefitsData: Benefit[] = [
   {
-    icon: "BarChart3",
     title: "Réduction des coûts",
     text: "Optimisation des spreads de change, réduction des commissions bancaires et des pertes de conversion.",
   },
   {
-    icon: "Lock",
     title: "Sécurité réglementaire",
     text: "Conformité totale avec la réglementation de l'Office des Changes — zéro risque de redressement.",
   },
   {
-    icon: "Globe",
     title: "Vision internationale",
     text: "Accompagnement adapté aux entreprises actives à l'import, à l'export ou dans le tourisme international.",
   },
 ];
 
 const commitments = [
-  "Assurer un suivi proactif et permanent des marchés",
-  "Alerter la société avant toute opportunité ou risque identifié",
-  "Produire un reporting mensuel détaillé",
-  "Garantir une totale confidentialité des données",
-  "Maintenir une indépendance totale vis-à-vis des banques",
-  "Assurer la conformité réglementaire de toutes les opérations",
+  "Suivi proactif et permanent des marchés",
+  "Alerte avant toute opportunité ou risque",
+  "Reporting mensuel détaillé",
+  "Confidentialité absolue des données",
+  "Indépendance totale vis-à-vis des banques",
+  "Conformité réglementaire garantie",
 ];
+
+// L'icône Sparkle
+function SparkleIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+    </svg>
+  );
+}
 
 export default function WhyUs() {
   const sectionRef = useRef<HTMLElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const subtitleRef = useRef<HTMLParagraphElement>(null);
-  const pillarCardsRef = useRef<Array<HTMLDivElement | null>>([]);
-  const pillarIconsRef = useRef<Array<HTMLDivElement | null>>([]);
-  const benefitCardsRef = useRef<Array<HTMLDivElement | null>>([]);
-  const benefitIconsRef = useRef<Array<HTMLDivElement | null>>([]);
-  const separatorRef = useRef<HTMLDivElement>(null);
-  const diamondRef = useRef<HTMLSpanElement>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLHeadingElement>(null);
+  const cardsRef = useRef<Array<HTMLDivElement | null>>([]);
   const commitmentsRef = useRef<HTMLDivElement>(null);
-  const commitmentLineRef = useRef<HTMLDivElement>(null);
-  const commitmentItemsRef = useRef<Array<HTMLLIElement | null>>([]);
 
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    const pillarCards = pillarCardsRef.current.filter(Boolean) as HTMLDivElement[];
-    const pillarIcons = pillarIconsRef.current.filter(Boolean) as HTMLDivElement[];
-    const benefitCards = benefitCardsRef.current.filter(Boolean) as HTMLDivElement[];
-    const benefitIcons = benefitIconsRef.current.filter(Boolean) as HTMLDivElement[];
-    const commitmentItems = commitmentItemsRef.current.filter(Boolean) as HTMLLIElement[];
+    const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -105,95 +86,22 @@ export default function WhyUs() {
       },
     });
 
+    // Animation de l'en-tête (Label + Grand texte)
     tl.fromTo(
       labelRef.current,
       { y: 20, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
-    )
-      .fromTo(
-        titleRef.current,
-        { y: 25, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
-        "-=0.3"
-      )
-      .fromTo(
-        subtitleRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
-        "-=0.3"
-      );
-
-    gsap.fromTo(
-      pillarCards,
-      { y: 40, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.75,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 72%",
-          once: true,
-        },
-      }
+    ).fromTo(
+      textRef.current,
+      { y: 25, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
+      "-=0.4"
     );
 
+    // Animation de la grille de cartes
     gsap.fromTo(
-      pillarIcons,
-      { scale: 0.5, opacity: 0 },
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.55,
-        stagger: 0.15,
-        ease: "back.out(2)",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 72%",
-          once: true,
-        },
-      }
-    );
-
-    const separatorLine = separatorRef.current?.querySelector<HTMLElement>(".separator-line");
-    if (separatorLine) {
-      gsap.fromTo(
-        separatorLine,
-        { scaleX: 0, transformOrigin: "left center" },
-        {
-          scaleX: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: separatorRef.current,
-            start: "top 85%",
-            once: true,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        diamondRef.current,
-        { scale: 0.7, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.5,
-          ease: "back.out(1.4)",
-          scrollTrigger: {
-            trigger: separatorRef.current,
-            start: "top 85%",
-            once: true,
-          },
-        }
-      );
-    }
-
-    gsap.fromTo(
-      benefitCards,
-      { y: 35, opacity: 0 },
+      cards,
+      { y: 30, opacity: 0 },
       {
         y: 0,
         opacity: 1,
@@ -201,94 +109,50 @@ export default function WhyUs() {
         stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: separatorRef.current,
-          start: "top 75%",
+          trigger: cards[0], // Déclenche quand la première carte apparaît
+          start: "top 85%",
           once: true,
         },
       }
     );
 
-    gsap.fromTo(
-      benefitIcons,
-      { scale: 0.7, opacity: 0 },
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.45,
-        stagger: 0.1,
-        ease: "back.out(1.7)",
-        scrollTrigger: {
-          trigger: separatorRef.current,
-          start: "top 75%",
-          once: true,
-        },
-      }
-    );
+    // Animation des engagements en bas
+    if (commitmentsRef.current) {
+      gsap.fromTo(
+        commitmentsRef.current,
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: commitmentsRef.current,
+            start: "top 90%",
+            once: true,
+          },
+        }
+      );
+    }
 
-    gsap.fromTo(
-      commitmentsRef.current,
-      { y: 25, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: commitmentsRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      }
-    );
-
-    gsap.fromTo(
-      commitmentLineRef.current,
-      { scaleY: 0, transformOrigin: "top" },
-      {
-        scaleY: 1,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: commitmentsRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      }
-    );
-
-    gsap.fromTo(
-      commitmentItems,
-      { y: 16, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: commitmentsRef.current,
-          start: "top 78%",
-          once: true,
-        },
-      }
-    );
-
-    const addHover = (card: HTMLDivElement | null, icon: HTMLDivElement | null) => {
-      if (!card || !icon) return;
-
+    // Effet de survol sur les cartes avec animation du texte (couleur sky)
+    cards.forEach((card) => {
+      const numberEl = card.querySelector(".card-number");
+      
       card.addEventListener("mouseenter", () => {
         gsap.to(card, { y: -5, duration: 0.25, ease: "power2.out" });
-        gsap.to(icon, { scale: 1.12, duration: 0.25, ease: "power2.out" });
+        if (numberEl) {
+          gsap.to(numberEl, { color: "#38bdf8", opacity: 1, duration: 0.25 }); // sky-400
+        }
       });
-
+      
       card.addEventListener("mouseleave", () => {
         gsap.to(card, { y: 0, duration: 0.25, ease: "power2.out" });
-        gsap.to(icon, { scale: 1, duration: 0.25, ease: "power2.out" });
+        if (numberEl) {
+          gsap.to(numberEl, { color: "#94a3b8", duration: 0.25 }); // slate-400
+        }
       });
-    };
-
-    pillarCards.forEach((card, index) => addHover(card, pillarIcons[index]));
-    benefitCards.forEach((card, index) => addHover(card, benefitIcons[index]));
+    });
 
     return () => {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
@@ -299,107 +163,82 @@ export default function WhyUs() {
     <section
       ref={sectionRef}
       id="why-us"
-      className="relative overflow-hidden bg-[#0B1220] px-6 py-20 text-white sm:px-8 md:px-12 lg:px-20 lg:py-24"
+      className="relative w-full px-4 py-8 md:px-8 md:py-12 bg-white overflow-hidden"
     >
-      <div className="mx-auto flex max-w-7xl flex-col">
-        <div className="mx-auto max-w-3xl text-center">
-          <span
-            ref={labelRef}
-            className="mb-4 block text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-[#C9A24B]"
-          >
-            POURQUOI NOUS
-          </span>
-          <h2 ref={titleRef} className="text-3xl font-semibold text-white sm:text-4xl lg:text-[2.5rem]">
-            Notre Valeur Ajoutée
-          </h2>
-          <p ref={subtitleRef} className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            Un cabinet indépendant, issu de la salle des marchés, entièrement dédié à vos intérêts financiers.
-          </p>
+      <div className="mx-auto max-w-6xl w-full px-4 py-6 md:px-10 md:py-8 lg:py-10">
+        
+        {/* ── LIGNE DU HAUT : Deux colonnes (Titre / Grand texte) ── */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10 mb-12 lg:mb-16">
+          
+          <div className="lg:col-span-4">
+            <div ref={labelRef} className="flex items-center gap-2.5 mt-2 lg:mt-3">
+              {/* Icône légèrement agrandie (h-4.5 w-4.5) pour s'équilibrer avec le texte plus grand */}
+              <SparkleIcon className="h-[1.125rem] w-[1.125rem] text-sky-500 shrink-0" />
+              {/* ⬇️ Taille augmentée : passage à text-[0.9rem] ⬇️ */}
+              <span className="font-medium text-sky-600 tracking-widest text-[0.9rem] uppercase">
+                Pourquoi Nous
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 lg:col-start-6">
+            <h2
+              ref={textRef}
+              className="font-sans text-[1.6rem] font-normal tracking-tight text-black leading-[1.2] sm:text-[2rem] lg:text-[2.4rem]"
+            >
+              Notre Valeur Ajoutée — Un cabinet indépendant, issu de la salle des marchés, entièrement dédié à vos intérêts financiers.
+            </h2>
+          </div>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {pillarsData.map((pillar, index) => {
-            const Icon = iconMap[pillar.icon];
-            return (
-              <div
-                key={pillar.title}
-                ref={(el) => {
-                  pillarCardsRef.current[index] = el;
-                }}
-                className="rounded-[1.25rem] border border-white/10 bg-[#111827] p-8 shadow-[0_18px_45px_rgba(2,6,23,0.2)]"
-              >
-                <div
-                  ref={(el) => {
-                    pillarIconsRef.current[index] = el;
-                  }}
-                  className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C9A24B]/30 bg-[#C9A24B]/10 text-[#C9A24B]"
-                >
-                  <Icon className="h-7 w-7" />
-                </div>
-                <h3 className="mt-6 text-center text-xl font-semibold text-[#C9A24B]">{pillar.title}</h3>
-                <p className="mt-4 text-center text-sm leading-7 text-slate-300">{pillar.text}</p>
+        {/* ── GRILLE DE CARTES ── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {cardsData.map((card, index) => (
+            <div
+              key={index}
+              ref={(el) => {
+                cardsRef.current[index] = el;
+              }}
+              className="flex flex-col justify-between min-h-[220px] md:min-h-[240px] bg-[#F2F4F7] rounded-[1.5rem] p-8 cursor-default"
+            >
+              <span className="card-number font-sans text-[0.95rem] font-medium text-slate-400 transition-colors">
+                0{index + 1}
+              </span>
+
+              <div className="mt-14">
+                <h3 className="font-sans text-[1.2rem] font-medium text-gray-900 mb-3 leading-tight">
+                  {card.title}
+                </h3>
+                <p className="font-sans text-[0.95rem] leading-relaxed text-gray-500 font-light">
+                  {card.text}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
 
-        <div ref={separatorRef} className="relative my-14 flex items-center justify-center">
-          <div className="separator-line h-px w-full max-w-2xl bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-          <span ref={diamondRef} className="absolute text-xl text-[#C9A24B]">
-            ◈
-          </span>
+        {/* ── ENGAGEMENTS (Section épurée en bas) ── */}
+        <div ref={commitmentsRef} className="mt-16 lg:mt-24 pt-10 border-t border-black/10">
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
+            <h3 className="font-sans text-xl font-medium text-black shrink-0 lg:w-1/4">
+              EVOLFIN s&apos;engage à :
+            </h3>
+            
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 w-full">
+              {commitments.map((item, index) => (
+                <li key={index} className="flex items-start gap-3">
+                  <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-sky-300 text-black">
+                    <Check className="h-2.5 w-2.5" />
+                  </div>
+                  <span className="font-sans text-[0.9rem] leading-relaxed text-black/70">
+                    {item}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {benefitsData.map((benefit, index) => {
-            const Icon = iconMap[benefit.icon];
-            return (
-              <div
-                key={benefit.title}
-                ref={(el) => {
-                  benefitCardsRef.current[index] = el;
-                }}
-                className="rounded-[1rem] border border-white/10 bg-white/5 p-6"
-              >
-                <div
-                  ref={(el) => {
-                    benefitIconsRef.current[index] = el;
-                  }}
-                  className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C9A24B]/20 bg-[#C9A24B]/10 text-[#C9A24B]"
-                >
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="text-lg font-semibold text-[#C9A24B]">{benefit.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-300">{benefit.text}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div
-          ref={commitmentsRef}
-          className="relative mt-16 rounded-[1.5rem] border border-[#C9A24B]/20 bg-[#0F172A] p-8 sm:p-10"
-        >
-          <div
-            ref={commitmentLineRef}
-            className="absolute left-0 top-0 h-full w-[2px] origin-top bg-[#C9A24B]"
-          />
-          <h3 className="text-xl font-semibold text-[#C9A24B]">EVOLFIN s&apos;engage à :</h3>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {commitments.map((item, index) => (
-              <li
-                key={item}
-                ref={(el) => {
-                  commitmentItemsRef.current[index] = el;
-                }}
-                className="flex items-start gap-2 text-sm leading-7 text-slate-300"
-              >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9A24B]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

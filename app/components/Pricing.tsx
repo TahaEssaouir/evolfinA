@@ -90,7 +90,7 @@ export default function Pricing() {
       <div className="pointer-events-none absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-[#C5A880]/3 blur-[120px]" />
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-blue-500/3 blur-[120px]" />
 
-      <div className="mx-auto max-w-6xl relative z-10">
+      <div className="mx-auto max-w-5xl relative z-10">
         
         {/* ── SECTION HEADER ── */}
         <div className="pricing-header mb-16 max-w-3xl">

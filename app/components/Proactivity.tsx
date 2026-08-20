@@ -110,7 +110,7 @@ export default function Proactivity() {
       className="relative bg-white px-6 py-24 md:py-32 overflow-hidden font-sans"
     >
       {/* Container */}
-      <div className="mx-auto max-w-7xl relative z-10">
+      <div className="mx-auto max-w-6xl relative z-10">
         
         {/* ── 1. SECTION HEADER ─────────────────────────────────────────── */}
         <div className="max-w-4xl">

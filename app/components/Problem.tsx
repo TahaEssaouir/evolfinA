@@ -59,7 +59,7 @@ export default function Problem() {
       <div className="pointer-events-none absolute -top-32 right-0 h-[360px] w-[360px] rounded-full bg-rose-100/40 blur-[90px]" />
       <div className="pointer-events-none absolute -bottom-32 left-0 h-[300px] w-[300px] rounded-full bg-[#CFDCEE]/60 blur-[80px]" />
 
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-5xl">
 
         {/* ── 1. SECTION HEADER ─────────────────────────────────────────── */}
         <div className="prob-header mb-14 max-w-3xl">

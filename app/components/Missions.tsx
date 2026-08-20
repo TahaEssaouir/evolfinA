@@ -16,6 +16,8 @@ const MISSIONS_DATA = [
     tag: "MISSION 01",
     badge: "Focus Couverture",
     title: "Gestion du Risque de Change",
+    image:
+      "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80",
     modules: [
       {
         title: "Diagnostic & Audit d'exposition",
@@ -59,6 +61,8 @@ const MISSIONS_DATA = [
     tag: "MISSION 02",
     badge: "Focus Réglementaire",
     title: "Trade Finance & Conformité",
+    image:
+      "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80",
     modules: [
       {
         title: "Instruments de Trade Finance",
@@ -104,9 +108,25 @@ const MISSIONS_DATA = [
    COMPOSANTS INTERNES
 ───────────────────────────────────────────────────────────────────────────── */
 
+function SparkleIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+    </svg>
+  );
+}
+
 function PlusIcon() {
   return (
-    <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+    <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.2} stroke="currentColor" className="h-6 w-6">
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
     </svg>
   );
@@ -114,23 +134,23 @@ function PlusIcon() {
 
 function MinusIcon() {
   return (
-    <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+    <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.2} stroke="currentColor" className="h-6 w-6">
       <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15" />
     </svg>
   );
 }
 
-function ModuleCard({ title, bullets }: { title: string; bullets: string[] }) {
+function ModuleItem({ title, bullets }: { title: string; bullets: string[] }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-      <h4 className="mb-3 font-sans text-[0.9rem] font-bold text-black leading-snug">
+    <div className="flex h-full flex-col">
+      <h4 className="mb-2 font-sans text-[1rem] font-medium tracking-tight text-black leading-snug">
         {title}
       </h4>
       <ul className="space-y-2">
         {bullets.map((b, i) => (
           <li key={i} className="flex items-start gap-2.5">
-            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gray-400" />
-            <span className="font-sans text-[0.8rem] leading-relaxed text-gray-600">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+            <span className="font-sans text-[0.85rem] leading-relaxed text-black/60">
               {b}
             </span>
           </li>
@@ -145,6 +165,7 @@ function ModuleCard({ title, bullets }: { title: string; bullets: string[] }) {
 ───────────────────────────────────────────────────────────────────────────── */
 
 export default function Missions() {
+  const containerRef = useRef(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
@@ -194,99 +215,118 @@ export default function Missions() {
     <section
       ref={sectionRef}
       id="missions"
-      className="relative bg-white px-6 py-24 md:py-32 overflow-hidden"
+      className="relative w-full px-4 py-12 md:px-6 md:py-20"
     >
-      {/* Ajout de items-start ici pour forcer la colonne de gauche à rester en haut */}
-      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 relative z-10 items-start">
+      <div ref={containerRef} className="mx-auto max-w-5xl w-full">
         
-        {/* COLONNE GAUCHE (Statique / Sticky) */}
-        <div className="lg:col-span-4">
-          {/* L'effet sticky permet à la colonne de gauche de suivre l'utilisateur s'il descend dans l'accordéon */}
-          <div className="mission-header-content lg:sticky lg:top-32">
-            
-            {/* 1. Le mini-tag "● MISSIONS" */}
-            <div className="flex items-center gap-2.5 mb-12 lg:mt-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-black shrink-0" />
-              <span className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-black">
-                Missions
-              </span>
+        <div className="grid grid-cols-1 gap-12 relative z-10 items-start lg:grid-cols-12 lg:gap-14">
+          
+          {/* COLONNE GAUCHE (Titre Sticky) */}
+          <div className="lg:col-span-5">
+            <div className="mission-header-content lg:sticky lg:top-32">
+              
+              <div className="mb-6 flex items-center gap-2.5 lg:mb-8 lg:mt-6">
+                <SparkleIcon className="h-[1.125rem] w-[1.125rem] text-sky-500 shrink-0" />
+                <span className="font-sans text-[0.9rem] font-medium uppercase tracking-widest text-sky-600">
+                  Missions
+                </span>
+              </div>
+
+              <h2 className="max-w-sm font-sans text-[2.2rem] font-medium tracking-tight text-black leading-[1.05] sm:text-[2.8rem] lg:text-[3.2rem]">
+                Notre réponse <br />
+                opérationnelle
+              </h2>
             </div>
-
-            {/* 2. Le Titre massif sur 2 lignes exactes */}
-            <h2 className="font-sans text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-black leading-[1.08]">
-              Notre Réponse <br />
-              Opérationnelle
-            </h2>
-
           </div>
-        </div>
 
-        {/* COLONNE DROITE (L'Accordéon) */}
-        <div className="lg:col-span-8">
-          <div className="border-t border-gray-200">
-            {MISSIONS_DATA.map((mission, index) => {
-              const isExpanded = expandedIndex === index;
+          {/* COLONNE DROITE (Accordéon) */}
+          <div className="lg:col-span-7">
+            <div className="flex flex-col">
+              {MISSIONS_DATA.map((mission, index) => {
+                const isExpanded = expandedIndex === index;
 
-              return (
-                <div
-                  key={index}
-                  className={`accordion-item overflow-hidden transition-all duration-500 ease-in-out ${
-                    isExpanded
-                      ? "bg-[#ECF0F1] rounded-2xl p-6 lg:p-8 my-6"
-                      : "border-b border-gray-200 py-6 lg:py-8 hover:bg-gray-50"
-                  }`}
-                >
-                  {/* Ligne cliquable de l'accordéon */}
-                  <div
-                    className="flex items-center justify-between cursor-pointer group"
-                    onClick={() => toggleAccordion(index)}
-                  >
-                    <div className="flex items-center gap-6 sm:gap-10">
-                      <span className="font-mono text-sm sm:text-base text-gray-800">
+                return (
+                  <div key={index} className="accordion-item flex group">
+                    
+                    {/* Numérotation */}
+                    <div className="w-10 shrink-0 mt-6 flex h-14 items-center sm:w-14">
+                      <span className="font-sans text-[0.85rem] text-black/60">
                         0{index + 1}
                       </span>
-                      <h3 className="font-sans text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight text-black">
-                        {mission.title}
-                      </h3>
                     </div>
 
-                    {/* Bouton Cercle +/- */}
-                    <div
-                      className={`shrink-0 flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${
-                        isExpanded
-                          ? "bg-black text-white rotate-0"
-                          : "bg-[#ECF0F1] text-black group-hover:bg-gray-200 rotate-90"
-                      }`}
-                    >
-                      {isExpanded ? <MinusIcon /> : <PlusIcon />}
-                    </div>
-                  </div>
+                    {/* Contenu principal */}
+                    <div className="flex-1 border-b border-black/10 pb-6 pt-6">
+                      
+                      {/* Ligne cliquable */}
+                      <div
+                        className="flex min-h-[3.5rem] cursor-pointer items-center justify-between gap-4"
+                        onClick={() => toggleAccordion(index)}
+                      >
+                        <h3 className="font-sans text-[1.1rem] font-normal tracking-tight text-black transition-colors group-hover:text-black/60 sm:text-[1.3rem] lg:text-[1.4rem]">
+                          {mission.title}
+                        </h3>
 
-                  {/* Contenu déployé (Modules) */}
-                  <div
-                    className={`grid transition-all duration-500 ease-in-out ${
-                      isExpanded ? "grid-rows-[1fr] opacity-100 mt-8 pt-6 border-t border-gray-300/50" : "grid-rows-[0fr] opacity-0 mt-0 pt-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="mb-6 flex items-center gap-3">
-                        <span className="rounded-full border border-gray-300 bg-white px-3 py-1 font-sans text-[0.7rem] font-semibold uppercase tracking-widest text-black">
-                          {mission.badge}
-                        </span>
+                        {/* Bouton Cercle +/- */}
+                        <div
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                            isExpanded
+                              ? "bg-sky-300 text-black shadow-sm"
+                              : "bg-[#F3F4F6] text-black group-hover:bg-sky-200 group-hover:text-sky-900"
+                          }`}
+                        >
+                          {isExpanded ? <MinusIcon /> : <PlusIcon />}
+                        </div>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {mission.modules.map((mod, i) => (
-                          <ModuleCard key={i} title={mod.title} bullets={mod.bullets} />
-                        ))}
+
+                      {/* Contenu déployé avec effet CARD */}
+                      <div
+                        className={`grid transition-all duration-500 ease-in-out ${
+                          isExpanded
+                            ? "grid-rows-[1fr] opacity-100 mt-6"
+                            : "grid-rows-[0fr] opacity-0 mt-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          {/* ⬇️ Début de la Card ⬇️ */}
+                          <div className="rounded-[2rem] bg-[#F8F9FA] border border-black/5 p-6 sm:p-8 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-4">
+                            
+                            {/* Badge et Tag */}
+                            <div className="mb-6 flex items-center gap-3">
+                              <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 font-sans text-[0.7rem] font-semibold uppercase tracking-wider text-sky-800">
+                                {mission.badge}
+                              </span>
+                              <span className="font-sans text-[0.75rem] font-medium uppercase tracking-widest text-black/40">
+                                {mission.tag}
+                              </span>
+                            </div>
+
+                            {/* Image */}
+                            <div className="mb-8 overflow-hidden rounded-2xl bg-black/5 shadow-sm">
+                              <div
+                                className="h-40 w-full bg-cover bg-center md:h-52 transition-transform duration-700 hover:scale-105"
+                                style={{ backgroundImage: `url('${mission.image}')` }}
+                              />
+                            </div>
+
+                            {/* Grille de modules */}
+                            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:gap-10">
+                              {mission.modules.map((mod, i) => (
+                                <ModuleItem key={i} title={mod.title} bullets={mod.bullets} />
+                              ))}
+                            </div>
+
+                          </div>
+                          {/* ⬆️ Fin de la Card ⬆️ */}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
-
       </div>
     </section>
   );
