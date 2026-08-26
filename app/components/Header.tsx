@@ -22,14 +22,14 @@ const navigation = [
 function MenuIcon({ open }: { open: boolean }) {
   return open ? (
     <span className="relative block h-4 w-4">
-      <span className="absolute left-0 top-1/2 h-px w-4 -translate-y-1/2 rotate-45 rounded-full bg-current" />
-      <span className="absolute left-0 top-1/2 h-px w-4 -translate-y-1/2 -rotate-45 rounded-full bg-current" />
+      <span className="absolute left-0 top-1/2 h-[2px] w-4 -translate-y-1/2 rotate-45 rounded-full bg-current" />
+      <span className="absolute left-0 top-1/2 h-[2px] w-4 -translate-y-1/2 -rotate-45 rounded-full bg-current" />
     </span>
   ) : (
-    <span className="flex h-4 w-4 flex-col items-center justify-center gap-[3px]">
-      <span className="h-px w-4 rounded-full bg-current" />
-      <span className="h-px w-3 rounded-full bg-current" />
-      <span className="h-px w-4 rounded-full bg-current" />
+    <span className="flex h-4 w-4 flex-col items-center justify-center gap-[4px]">
+      <span className="h-[2px] w-4 rounded-full bg-current" />
+      <span className="h-[2px] w-3 rounded-full bg-current transition-all" />
+      <span className="h-[2px] w-4 rounded-full bg-current" />
     </span>
   );
 }
@@ -54,21 +54,24 @@ export default function Header() {
       { y: 0, opacity: 1, duration: 1 }
     );
 
-    tl.from(
+    tl.fromTo(
       ".logo-anim",
-      { x: -20, opacity: 0, duration: 0.6 },
+      { x: -20, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.6 },
       "-=0.6"
     );
 
-    tl.from(
+    tl.fromTo(
       ".nav-item",
-      { y: -12, opacity: 0, duration: 0.5, stagger: 0.08 },
+      { y: -12, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5, stagger: 0.08 },
       "-=0.4"
     );
 
-    tl.from(
+    tl.fromTo(
       ".burger-anim",
-      { x: 20, opacity: 0, duration: 0.5 },
+      { x: 20, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.5 },
       "-=0.4"
     );
 
@@ -168,7 +171,6 @@ export default function Header() {
     const link = e.currentTarget;
     const line = link.querySelector(".nav-line");
     
-    // NOUVEAU : Animation GSAP de l'ensemble du lien (léger rebond vers le haut)
     gsap.to(link, {
       y: -2,
       duration: 0.3,
@@ -188,7 +190,6 @@ export default function Header() {
     const link = e.currentTarget;
     const line = link.querySelector(".nav-line");
 
-    // NOUVEAU : Retour à la position initiale
     gsap.to(link, {
       y: 0,
       duration: 0.3,
@@ -250,7 +251,6 @@ export default function Header() {
               href={item.href}
               onMouseEnter={handleNavMouseEnter}
               onMouseLeave={handleNavMouseLeave}
-              // J'ai retiré 'transition-colors' et 'hover:text-dark' pour laisser le plein contrôle à l'animation
               className="nav-item relative inline-flex items-center gap-1 py-2 text-[0.98rem] font-medium text-dark/70 hover:text-black"
             >
               <span className="relative z-10">{item.label}</span>
@@ -269,6 +269,7 @@ export default function Header() {
             Demander un Audit
           </a>
 
+          {/* Bouton Menu Burger */}
           <button
             type="button"
             onClick={() => setMenuOpen((value) => !value)}
