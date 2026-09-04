@@ -222,7 +222,6 @@ export default function Hero() {
                   className="inline-flex items-center gap-2 rounded-full bg-[#E7EAED] px-6 py-3.5 text-[0.95rem] font-semibold tracking-[-0.01em] text-black shadow-[0_10px_30px_rgba(15,23,42,0.08)] cursor-pointer"
                 >
                   <span>Demander un Audit</span>
-                  <span className="cta-icon inline-block" aria-hidden="true">👋</span>
                 </Link>
               </Magnet>
             </div>

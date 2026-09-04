@@ -391,10 +391,7 @@ export default function LeadForm() {
                               ? "Transmission sécurisée..."
                               : "Obtenir ma proposition confidentielle"}
                           </span>
-                          {/* ⬇️ Remplacement de la flèche par l'émoji main ⬇️ */}
-                          <span className="cta-icon inline-block origin-bottom-right" aria-hidden="true">
-                            👋
-                          </span>
+                        
                         </button>
                       </Magnet>
                     </div>
