@@ -298,7 +298,6 @@ export default function Header() {
               className="mobile-nav-item flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium text-dark transition hover:bg-slate-50"
             >
               <span>{item.label}</span>
-              {item.hasCaret ? <span aria-hidden="true">↓</span> : null}
             </a>
           ))}
 

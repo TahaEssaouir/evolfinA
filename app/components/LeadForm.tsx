@@ -391,6 +391,7 @@ export default function LeadForm() {
                               ? "Transmission sécurisée..."
                               : "Obtenir ma proposition confidentielle"}
                           </span>
+                          {/* ⬇️ Remplacement de la flèche par l'émoji main ⬇️ */}
                         
                         </button>
                       </Magnet>
