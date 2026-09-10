@@ -309,8 +309,7 @@ export default function Sectors() {
                 href="#lead-magnet"
                 onMouseEnter={handleCTAMouseEnter}
                 onMouseLeave={handleCTAMouseLeave}
-                // Ajout de transition-colors si on voulait faire en CSS pur, 
-                // mais puisque c'est géré par GSAP c'est bon.
+             
                 className="inline-flex items-center gap-2 rounded-full bg-[#E7EAED] px-6 py-3.5 text-[0.95rem] font-semibold tracking-[-0.01em] text-black shadow-[0_10px_30px_rgba(15,23,42,0.08)] cursor-pointer"
               >
                 <span>Votre secteur n&apos;est pas listé ? Contactez-nous</span>

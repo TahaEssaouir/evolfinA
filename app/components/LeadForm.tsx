@@ -383,7 +383,6 @@ export default function LeadForm() {
                           disabled={isSubmitting}
                           onMouseEnter={handleCTAMouseEnter}
                           onMouseLeave={handleCTAMouseLeave}
-                          // ⬇️ Remplacement des couleurs par défaut (bg-[#E7EAED] et text-black) ⬇️
                           className="bg-[#E7EAED] text-black font-semibold py-4 px-8 rounded-full text-sm tracking-[-0.01em] shadow-[0_10px_30px_rgba(15,23,42,0.08)] cursor-pointer flex items-center justify-center gap-2 group disabled:opacity-75 disabled:cursor-not-allowed"
                         >
                           <span>
@@ -391,7 +390,6 @@ export default function LeadForm() {
                               ? "Transmission sécurisée..."
                               : "Obtenir ma proposition confidentielle"}
                           </span>
-                          {/* ⬇️ Remplacement de la flèche par l'émoji main ⬇️ */}
                         
                         </button>
                       </Magnet>
