@@ -169,10 +169,10 @@ export default function Process() {
           
           <div className="lg:col-span-4">
             {/* ⬇️ Remplacement du point par l'étoile SparkleIcon et harmonisation des couleurs ⬇️ */}
-            <div ref={labelRef} className="flex items-center gap-2.5 mt-2 lg:mt-3">
+            <div ref={labelRef} className="mission-header-content absolute  top-12 flex items-center gap-2.5 md:left-20">
               <SparkleIcon className="h-[1.125rem] w-[1.125rem] text-sky-500 shrink-0" />
               <span className="font-medium text-sky-600 uppercase text-[0.9rem] tracking-widest">
-                COMMENT ÇA MARCHE
+                NOTRE APPROCHE
               </span>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function Process() {
               ref={textRef}
               className="font-sans text-[1.6rem] font-normal tracking-tight text-black leading-[1.2] sm:text-[2rem] lg:text-[2.4rem]"
             >
-              Une collaboration structurée en 4 étapes — De l'audit initial au suivi mensuel, EVOLFIN intervient de manière proactive.
+              Une collaboration structurée, de l'analyse à la maitrise
             </h2>
           </div>
         </div>

@@ -7,7 +7,6 @@ import { Building, Factory, Heart, Hotel, Monitor, Package, Plane, Truck } from 
 
 gsap.registerPlugin(ScrollTrigger);
 
-// ⬇️ Composant Magnet ⬇️
 interface MagnetProps {
   children: React.ReactNode;
   padding?: number;
@@ -90,7 +89,6 @@ function Magnet({
     </div>
   );
 }
-// ⬆️ Fin du composant Magnet ⬆️
 
 type SectorItem = {
   id: number;
@@ -198,7 +196,7 @@ export default function Sectors() {
     }
   }, []);
 
-  // ⬇️ Mise à jour de l'animation pour la couleur SKY ⬇️
+  //  Mise à jour de l'animation pour la couleur SKY 
   const handleCTAMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const btn = e.currentTarget;
     const icon = btn.querySelector(".cta-icon");
@@ -270,10 +268,10 @@ export default function Sectors() {
         
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10 mb-16 lg:mb-20">
           <div className="lg:col-span-4">
-            <div ref={labelRef} className="flex items-center gap-2.5 mt-2 lg:mt-3">
+            <div ref={labelRef} className="mission-header-content absolute  top-12 flex items-center gap-2.5 md:left-20">
               <SparkleIcon className="h-[1.125rem] w-[1.125rem] text-sky-500 shrink-0" />
               <span className="font-medium text-sky-600 tracking-widest text-[0.9rem] uppercase">
-                Entreprises que nous accompagnons
+                Nos Partenaires
               </span>
             </div>
           </div>

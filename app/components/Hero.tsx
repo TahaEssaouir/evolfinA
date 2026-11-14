@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef, useState, useEffect } from "react";
+import { Fragment, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -11,90 +11,6 @@ const heroStats = [
   "PROTECTION DES MARGES",
   "SUIVI DE L'EXPOSITION",
 ];
-
-// Composant Magnet intégré pour le bouton
-interface MagnetProps {
-  children: React.ReactNode;
-  padding?: number;
-  disabled?: boolean;
-  magnetStrength?: number;
-  activeTransition?: string;
-  inactiveTransition?: string;
-  wrapperClassName?: string;
-  innerClassName?: string;
-}
-
-function Magnet({
-  children,
-  padding = 100,
-  disabled = false,
-  magnetStrength = 2,
-  activeTransition = "transform 0.3s ease-out",
-  inactiveTransition = "transform 0.5s ease-in-out",
-  wrapperClassName = "",
-  innerClassName = "",
-  ...props
-}: MagnetProps) {
-  const [isActive, setIsActive] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const magnetRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (disabled) {
-      setPosition({ x: 0, y: 0 });
-      return;
-    }
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!magnetRef.current) return;
-
-      const { left, top, width, height } = magnetRef.current.getBoundingClientRect();
-      const centerX = left + width / 2;
-      const centerY = top + height / 2;
-
-      const distX = Math.abs(centerX - e.clientX);
-      const distY = Math.abs(centerY - e.clientY);
-
-      if (distX < width / 2 + padding && distY < height / 2 + padding) {
-        setIsActive(true);
-
-        const offsetX = (e.clientX - centerX) / magnetStrength;
-        const offsetY = (e.clientY - centerY) / magnetStrength;
-        setPosition({ x: offsetX, y: offsetY });
-      } else {
-        setIsActive(false);
-        setPosition({ x: 0, y: 0 });
-      }
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, [padding, disabled, magnetStrength]);
-
-  const transitionStyle = isActive ? activeTransition : inactiveTransition;
-
-  return (
-    <div
-      ref={magnetRef}
-      className={wrapperClassName}
-      style={{ position: "relative", display: "inline-block" }}
-      {...props}
-    >
-      <div
-        className={innerClassName}
-        style={{
-          transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-          transition: transitionStyle,
-          willChange: "transform",
-        }}
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -209,26 +125,24 @@ export default function Hero() {
             </h1>
 
             <p className="hero-summary mt-6 max-w-2xl text-pretty text-[0.98rem] leading-7 text-black/60 sm:text-[1.02rem] md:text-[1.08rem]">
-              Issu de la salle des marchés, nous apportons une expertise opérationnelle directe à vos équipes financières : stratégie de couverture,
+              Nous apportons une expertise opérationnelle directe à vos équipes financières : stratégie de couverture,
               optimisation du résultat de change, conformité réglementaire et accompagnement sur les opérations internationales.
             </p>
 
             <div className="hero-cta mt-9">
-              <Magnet padding={60} magnetStrength={3}>
-                <Link
-                  href="#lead-magnet"
-                  onMouseEnter={handleCTAMouseEnter}
-                  onMouseLeave={handleCTAMouseLeave}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#E7EAED] px-6 py-3.5 text-[0.95rem] font-semibold tracking-[-0.01em] text-black shadow-[0_10px_30px_rgba(15,23,42,0.08)] cursor-pointer"
-                >
-                  <span>Demander un Audit</span>
-                </Link>
-              </Magnet>
+              <Link
+                href="#lead-magnet"
+                onMouseEnter={handleCTAMouseEnter}
+                onMouseLeave={handleCTAMouseLeave}
+                className="inline-flex items-center gap-2 rounded-full bg-[#E7EAED] px-6 py-3.5 text-[0.95rem] font-semibold tracking-[-0.01em] text-black shadow-[0_10px_30px_rgba(15,23,42,0.08)] cursor-pointer"
+              >
+                <span>Demander un Audit</span>
+              </Link>
             </div>
           </div>
         </div>
 
-        <div className="hero-scroll flex flex-col items-center gap-8 pb-2 pt-4 sm:gap-10">
+      {/* <div className="hero-scroll flex flex-col items-center gap-8 pb-2 pt-4 sm:gap-10">
           <div className="w-full overflow-hidden border-t border-black/10 pt-4 sm:pt-5">
             <div className="animate-ticker flex w-max items-center gap-10 text-[clamp(1.35rem,2.5vw,2.6rem)] font-medium leading-none tracking-[-0.06em] text-black sm:gap-14 lg:gap-16">
               {[0, 1].map((loopIndex) => (
@@ -247,7 +161,7 @@ export default function Hero() {
               ))}
             </div>
           </div>
-        </div>
+        </div>*/} 
       </div>
     </section>
   );

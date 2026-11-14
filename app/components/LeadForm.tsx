@@ -68,7 +68,7 @@ function Magnet({
       window.removeEventListener("mousemove", handleMouseMove);
     };
   }, [padding, disabled, magnetStrength]);
-
+ 
   const transitionStyle = isActive ? activeTransition : inactiveTransition;
 
   return (
@@ -102,8 +102,9 @@ export default function LeadForm() {
     companyName: "",
     volumeRange: "",
     email: "",
+    phone: "",
   });
-
+ 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -134,7 +135,13 @@ export default function LeadForm() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.companyName || !formData.volumeRange || !formData.email) {
+    if (
+      !formData.fullName ||
+      !formData.companyName ||
+      !formData.volumeRange ||
+      !formData.email ||
+      !formData.phone
+    ) {
       alert("Veuillez remplir tous les champs obligatoires.");
       return;
     }
@@ -150,6 +157,7 @@ export default function LeadForm() {
         companyName: "",
         volumeRange: "",
         email: "",
+        phone: "",
       });
     }, 1200);
   };
@@ -161,7 +169,7 @@ export default function LeadForm() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // ⬇️ Mise à jour des animations GSAP pour le nouveau style ⬇️
+  //  Mise à jour des animations GSAP pour le nouveau style 
   const handleCTAMouseEnter = (e: React.MouseEvent<HTMLButtonElement>) => {
     const btn = e.currentTarget;
     const icon = btn.querySelector(".cta-icon");
@@ -229,17 +237,17 @@ export default function LeadForm() {
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
                 {/* Badge supérieur */}
-                <div className="flex items-center gap-2 mb-6">
+              {/*  <div className="flex items-center gap-2 mb-6">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />
                   <span className="font-mono text-[11px] font-bold tracking-widest text-gray-800 uppercase">
                     ACCÈS DIRECT SALLE DES MARCHÉS
                   </span>
-                </div>
+                </div>*/}
 
                 {/* Grand H2 */}
-                <h2 className="font-serif text-3xl sm:text-4xl text-gray-900 tracking-wide font-normal mb-6 leading-tight">
+             {/*   <h2 className="font-serif text-3xl sm:text-4xl text-gray-900 tracking-wide font-normal mb-6 leading-tight">
                   Demandez votre Étude d'Exposition Confidentielle.
-                </h2>
+                </h2> */}
 
                 {/* Paragraphe explicatif */}
                 <p className="font-sans text-sm md:text-base leading-relaxed text-gray-500">
@@ -375,6 +383,24 @@ export default function LeadForm() {
                       />
                     </div>
 
+                    {/* Champ 5 */}
+                    <div className="flex flex-col space-y-1.5">
+                      <label htmlFor="phone" className="text-xs font-semibold text-gray-700 font-sans">
+                        Numéro de téléphone
+                      </label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        required
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        placeholder="Numéro de téléphone"
+                        autoComplete="tel"
+                        className="bg-[#F8F9FA] border border-gray-200 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 focus:bg-white focus:outline-none rounded-xl p-4 text-sm text-black transition-all"
+                      />
+                    </div>
+
                     {/* Bouton de validation unifié avec le Hero */}
                     <div className="mt-4 flex justify-center">
                       <Magnet padding={60} magnetStrength={3}>
@@ -388,7 +414,7 @@ export default function LeadForm() {
                           <span>
                             {isSubmitting
                               ? "Transmission sécurisée..."
-                              : "Obtenir ma proposition confidentielle"}
+                              : "Envoyer ma demande"}
                           </span>
                         
                         </button>

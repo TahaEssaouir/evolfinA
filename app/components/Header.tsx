@@ -15,7 +15,7 @@ const navigation = [
   { label: "Home", href: "#top" },
   { label: "Missions", href: "#section-missions" },
   { label: "Pourquoi Nous", href: "#section-why-us" },
-  { label: "Secteurs", href: "#section-secteurs" },
+  { label: "Partenaires", href: "#section-secteurs" },
   { label: "Notre Méthode", href: "#section-process" },
 ];
 

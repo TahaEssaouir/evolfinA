@@ -218,25 +218,19 @@ export default function Missions() {
       className="relative w-full px-4 py-12 md:px-6 md:py-20"
     >
       <div ref={containerRef} className="mx-auto max-w-5xl w-full">
-        
-        <div className="grid grid-cols-1 gap-12 relative z-10 items-start lg:grid-cols-12 lg:gap-14">
-          
-          {/* COLONNE GAUCHE (Titre Sticky) */}
-          <div className="lg:col-span-5">
-            <div className="mission-header-content lg:sticky lg:top-32">
-              
-              <div className="mb-6 flex items-center gap-2.5 lg:mb-8 lg:mt-6">
-                <SparkleIcon className="h-[1.125rem] w-[1.125rem] text-sky-500 shrink-0" />
-                <span className="font-sans text-[0.9rem] font-medium uppercase tracking-widest text-sky-600">
-                  Missions
-                </span>
-              </div>
+        <div className="mission-header-content absolute top-12 flex items-center gap-2.5 md:left-20">
+          <SparkleIcon className="h-[1.125rem] w-[1.125rem] shrink-0 text-sky-500" />
+          <span className="font-sans text-[0.9rem] font-medium uppercase tracking-widest text-sky-600">
+            Missions
+          </span>
+        </div>
 
-              <h2 className="max-w-sm font-sans text-[2.2rem] font-medium tracking-tight text-black leading-[1.05] sm:text-[2.8rem] lg:text-[3.2rem]">
-                Notre réponse <br />
-                opérationnelle
-              </h2>
-            </div>
+        <div className="grid grid-cols-1 gap-12 relative z-10 items-start lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <h2 className="max-w-sm font-sans text-[2rem] font-medium leading-[1.05] tracking-tight text-black sm:text-[2.4rem] lg:text-[2.8rem]">
+              Nos Mission <br />
+              Déplacement
+            </h2>
           </div>
 
           {/* COLONNE DROITE (Accordéon) */}
@@ -288,7 +282,7 @@ export default function Missions() {
                         }`}
                       >
                         <div className="overflow-hidden">
-                          {/* ⬇️ Début de la Card ⬇️ */}
+                          {/* Début de la Card */}
                           <div className="rounded-[2rem] bg-[#F8F9FA] border border-black/5 p-6 sm:p-8 md:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-4">
                             
                             {/* Badge et Tag */}
@@ -317,7 +311,7 @@ export default function Missions() {
                             </div>
 
                           </div>
-                          {/* ⬆️ Fin de la Card ⬆️ */}
+                          {/* Fin de la Card */}
                         </div>
                       </div>
                     </div>

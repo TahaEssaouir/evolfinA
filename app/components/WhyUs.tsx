@@ -109,7 +109,7 @@ export default function WhyUs() {
         stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: cards[0], // Déclenche quand la première carte apparaît
+          trigger: cards[0],
           start: "top 85%",
           once: true,
         },
@@ -135,21 +135,21 @@ export default function WhyUs() {
       );
     }
 
-    // Effet de survol sur les cartes avec animation du texte (couleur sky)
+    // Effet de survol sur les cartes
     cards.forEach((card) => {
       const numberEl = card.querySelector(".card-number");
-      
+
       card.addEventListener("mouseenter", () => {
         gsap.to(card, { y: -5, duration: 0.25, ease: "power2.out" });
         if (numberEl) {
-          gsap.to(numberEl, { color: "#38bdf8", opacity: 1, duration: 0.25 }); // sky-400
+          gsap.to(numberEl, { color: "#38bdf8", opacity: 1, duration: 0.25 });
         }
       });
-      
+
       card.addEventListener("mouseleave", () => {
         gsap.to(card, { y: 0, duration: 0.25, ease: "power2.out" });
         if (numberEl) {
-          gsap.to(numberEl, { color: "#94a3b8", duration: 0.25 }); // slate-400
+          gsap.to(numberEl, { color: "#94a3b8", duration: 0.25 });
         }
       });
     });
@@ -167,28 +167,21 @@ export default function WhyUs() {
     >
       <div className="mx-auto max-w-6xl w-full px-4 py-6 md:px-10 md:py-8 lg:py-10">
         
-        {/* ── LIGNE DU HAUT : Deux colonnes (Titre / Grand texte) ── */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10 mb-12 lg:mb-16">
-          
-          <div className="lg:col-span-4">
-            <div ref={labelRef} className="flex items-center gap-2.5 mt-2 lg:mt-3">
-              {/* Icône légèrement agrandie (h-4.5 w-4.5) pour s'équilibrer avec le texte plus grand */}
-              <SparkleIcon className="h-[1.125rem] w-[1.125rem] text-sky-500 shrink-0" />
-              {/* ⬇️ Taille augmentée : passage à text-[0.9rem] ⬇️ */}
-              <span className="font-medium text-sky-600 tracking-widest text-[0.9rem] uppercase">
-                Pourquoi Nous
-              </span>
-            </div>
+        {/* ── EN-TÊTE CENTRÉ ── */}
+        <div className="flex flex-col items-center text-center mb-12 lg:mb-16">
+          <div ref={labelRef} className="flex items-center justify-center gap-2.5 mb-6">
+            <SparkleIcon className="h-[1.125rem] w-[1.125rem] text-sky-500 shrink-0" />
+            <span className="font-medium text-sky-600 tracking-widest text-[0.9rem] uppercase">
+              Pourquoi Nous
+            </span>
           </div>
 
-          <div className="lg:col-span-7 lg:col-start-6">
-            <h2
-              ref={textRef}
-              className="font-sans text-[1.6rem] font-normal tracking-tight text-black leading-[1.2] sm:text-[2rem] lg:text-[2.4rem]"
-            >
-              Notre Valeur Ajoutée — Un cabinet indépendant, issu de la salle des marchés, entièrement dédié à vos intérêts financiers.
-            </h2>
-          </div>
+          <h2
+            ref={textRef}
+            className="mx-auto max-w-4xl font-sans text-[1.6rem] font-normal tracking-tight text-black leading-[1.2] sm:text-[2rem] lg:text-[2.4rem]"
+          >
+            Un cabinet indépendant, issu de la salle des marchés, entièrement dédié à vos intérêts financiers.
+          </h2>
         </div>
 
         {/* ── GRILLE DE CARTES ── */}
@@ -217,11 +210,11 @@ export default function WhyUs() {
           ))}
         </div>
 
-        {/* ── ENGAGEMENTS (Section épurée en bas) ── */}
+        {/* ── ENGAGEMENTS ── */}
         <div ref={commitmentsRef} className="mt-16 lg:mt-24 pt-10 border-t border-black/10">
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
             <h3 className="font-sans text-xl font-medium text-black shrink-0 lg:w-1/4">
-              EVOLFIN s&apos;engage à :
+              EVOLFIN s&apos;engage à de :
             </h3>
             
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 w-full">

@@ -118,7 +118,7 @@ export default function Pricing() {
         {/* ── INTERACTIVE DASHBOARD GRID ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10">
           
-          {/* COLONNE GAUCHE: Simulateur interactif */}
+          {/* COLONNE GAUCHE : Simulateur interactif */}
           <div className="pricing-card lg:col-span-7 bg-[#FBF9F6] border border-gray-200/60 rounded-3xl p-6 md:p-10 flex flex-col justify-between transition-all duration-300 hover:shadow-sm hover:border-gray-300">
             <div>
               <div className="flex items-center gap-3 mb-6">
